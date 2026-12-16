@@ -1,0 +1,99 @@
+<div class="app-shell">
+  <div class="mobile-backdrop" [class.open]="sidebarOpen()" (click)="sidebarOpen.set(false)"></div>
+
+  <aside class="sidebar" [class.open]="sidebarOpen()">
+    <div class="sidebar-brand">
+      <img src="assets/rail-emblem.svg" alt="RailPulse Logo" />
+      <div>
+        <div class="brand-title">RailPulse DBMS</div>
+        <div class="brand-subtitle">Reservation Console</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+
+      <div class="nav-section-label">Reservations</div>
+      <a routerLink="/passengers" routerLinkActive="active" class="nav-link">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Passengers</span>
+      </a>
+      <a routerLink="/bookings" routerLinkActive="active" class="nav-link">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+        <span>Bookings</span>
+      </a>
+      <a routerLink="/tickets" routerLinkActive="active" class="nav-link">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+        </svg>
+        <span>Tickets & PNRs</span>
+      </a>
+
+      <div class="nav-section-label">Rail Operations</div>
+      <a routerLink="/trains" routerLinkActive="active" class="nav-link">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18l-2 3M16 18l2 3"/>
+        </svg>
+        <span>Trains</span>
+      </a>
+      <a routerLink="/stations" routerLinkActive="active" class="nav-link">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>
+        </svg>
+        <span>Stations</span>
+      </a>
+      <a routerLink="/platform-allocations" routerLinkActive="active" class="nav-link">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+        </svg>
+        <span>Platform Allocations</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="db-badge">
+        <span class="status-dot"></span>
+        <span>MySQL 8 + Spring Boot</span>
+      </div>
+      <span>DB: railway_reservation_db</span>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="menu-toggle" (click)="sidebarOpen.set(!sidebarOpen())" aria-label="Toggle Menu">
+          ☰
+        </button>
+        <div>
+          <h1 class="topbar-title">{{ pageTitle() }}</h1>
+          <p class="topbar-subtitle">{{ pageSubtitle() }}</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="env-pill">
+          <span class="status-dot"></span>
+          API :8080
+        </span>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
+<app-toast-container />

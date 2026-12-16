@@ -1,0 +1,28 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+*.iml
+
+# Java / Spring Boot / Maven
+backend/target/
+backend/*.log
+backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+hs_err_pid*
+
+# Node / Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/npm-debug.log*
+frontend/yarn-error.log*
+
+# Environment & Local Secrets
+.env
+.env.local
+*.local
